@@ -1,0 +1,5 @@
+[2026-03-12 08:46:26] Cashier: refiloe@gmail.com    | Items: Rice + Beef, Rice + Chicken, Juice                 | Total: M 110,00 | Paid: M 200,00 | Change: M  90,00
+[2026-03-12 09:39:57] Cashier: refiloe@gmail.com    | Items: Kota Loaded, Malva Pudding, Belgian Waffle, Rooibos Iced Tea | Total: M  132,00 | Paid: M  200,00 | Change: M   68,00
+[2026-03-12 10:01:59] Cashier: refiloe@gmail.com    | Items: Pap & Boerewors, Braai Chops, Kota Loaded, Triple Scoop Ice Cream, Melktert, Malva Pudding, Mageu Shake | Total: M  293,00 | Paid: M 3000,00 | Change: M 2707,00
+[2026-03-12 10:05:19] Cashier: tevg@gmail.com       | Items: Braai Chops, Bunny Chow, Chocolate Fudge Cake, Triple Scoop Ice Cream | Total: M  213,00 | Paid: M  545,00 | Change: M  332,00
+[2026-03-13 10:41:56] Cashier: refiloe              | Items: Braai Chops, Chocolate Fudge Cake                            | Total: M  123,00 | Paid: M  200,00 | Change: M   77,00

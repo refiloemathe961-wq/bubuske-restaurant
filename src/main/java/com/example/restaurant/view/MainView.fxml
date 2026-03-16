@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.lang.String?>
+
+<BorderPane
+        xmlns="http://javafx.com/javafx/17"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.example.restaurant.controller.MainController"
+        style="-fx-background-color: #f0e8dc;">
+
+    <!-- ═══════════════════════════════════════
+         HEADER
+         ═══════════════════════════════════════ -->
+    <top>
+        <VBox>
+            <HBox alignment="CENTER_LEFT" spacing="12"
+                  style="-fx-background-color: #3b2a1a; -fx-padding: 15 24;">
+                <Label text="✦"
+                       style="-fx-text-fill: #c89b3c; -fx-font-size: 16px;"/>
+                <Label text="BUBUSKE"
+                       style="-fx-font-family: Georgia; -fx-font-size: 22px;
+                              -fx-font-weight: bold; -fx-text-fill: #e8c97a;"/>
+                <Label text="Restaurant &amp; Dining"
+                       style="-fx-font-size: 11px; -fx-text-fill: #a07850; -fx-padding: 3 0 0 4;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="welcomeLabel" text="Welcome!"
+                       style="-fx-text-fill: #e8c97a; -fx-font-size: 13px;"/>
+                <Button text="⬅  Logout" onAction="#handleLogout"
+                        style="-fx-background-color: transparent;
+                               -fx-text-fill: #c89b3c; -fx-border-color: #c89b3c;
+                               -fx-border-width: 1; -fx-border-radius: 2;
+                               -fx-background-radius: 2; -fx-padding: 6 14;
+                               -fx-font-size: 11px; -fx-cursor: hand;"/>
+            </HBox>
+            <HBox alignment="CENTER"
+                  style="-fx-background-color: #2c1a0e; -fx-padding: 6 24;">
+                <Label text="✦  ✦  Today's Menu  ✦  ✦"
+                       style="-fx-text-fill: #c89b3c; -fx-font-size: 10px;
+                              -fx-letter-spacing: 0.2em;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ═══════════════════════════════════════
+         CENTER
+         ═══════════════════════════════════════ -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background-color: transparent; -fx-background: transparent;">
+            <VBox spacing="18" style="-fx-padding: 22;">
+
+                <!-- Page title -->
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Select Your Order"
+                           style="-fx-font-family: Georgia; -fx-font-size: 20px;
+                                  -fx-font-weight: bold; -fx-text-fill: #3b2a1a;"/>
+                    <Label text="— choose from our curated selection"
+                           style="-fx-font-size: 11px; -fx-text-fill: #a07850; -fx-padding: 3 0 0 0;"/>
+                </HBox>
+
+                <!-- ── MENU CARDS ── -->
+                <GridPane hgap="16" vgap="16">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="33"/>
+                        <ColumnConstraints percentWidth="33"/>
+                        <ColumnConstraints percentWidth="34"/>
+                    </columnConstraints>
+
+                    <!-- DINNER -->
+                    <VBox spacing="0" GridPane.columnIndex="0"
+                          style="-fx-background-color: white; -fx-background-radius: 4;
+                                 -fx-border-color: #e0d4c4; -fx-border-width: 1;
+                                 -fx-border-radius: 4;
+                                 -fx-effect: dropshadow(gaussian,rgba(59,42,26,0.12),12,0,0,3);">
+                        <VBox style="-fx-background-color: #3b2a1a; -fx-padding: 12 16;
+                                     -fx-background-radius: 4 4 0 0;">
+                            <Label text="🍽  DINNER"
+                                   style="-fx-font-size: 10px; -fx-font-weight: bold;
+                                          -fx-text-fill: #c89b3c; -fx-letter-spacing: 0.15em;"/>
+                            <Label text="Main Courses"
+                                   style="-fx-font-family: Georgia; -fx-font-size: 15px;
+                                          -fx-text-fill: #f9f0e1;"/>
+                        </VBox>
+                        <VBox spacing="10" style="-fx-padding: 14;">
+                            <VBox spacing="2">
+                                <CheckBox fx:id="cbRiceBeef"   text="Rice + Beef"    onAction="#updateTotal"
+                                          style="-fx-font-size: 13px; -fx-text-fill: #3b2a1a;"/>
+                                <Label text="   M 50.00"
+                                       style="-fx-font-size: 11px; -fx-text-fill: #c89b3c; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <Separator style="-fx-background-color: #f0e8dc;"/>
+                            <VBox spacing="2">
+                                <CheckBox fx:id="cbRiceChicken" text="Rice + Chicken" onAction="#updateTotal"
+                                          style="-fx-font-size: 13px; -fx-text-fill: #3b2a1a;"/>
+                                <Label text="   M 45.00"
+                                       style="-fx-font-size: 11px; -fx-text-fill: #c89b3c; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <Separator style="-fx-background-color: #f0e8dc;"/>
+                            <VBox spacing="2">
+                                <CheckBox fx:id="cbMacaroniBeef" text="Macaroni + Beef" onAction="#updateTotal"
+                                          style="-fx-font-size: 13px; -fx-text-fill: #3b2a1a;"/>
+                                <Label text="   M 55.00"
+                                       style="-fx-font-size: 11px; -fx-text-fill: #c89b3c; -fx-font-weight: bold;"/>
+                            </VBox>
+                        </VBox>
+                    </VBox>
+
+                    <!-- DESSERT -->
+                    <VBox spacing="0" GridPane.columnIndex="1"
+                          style="-fx-background-color: white; -fx-background-radius: 4;
+                                 -fx-border-color: #e0d4c4; -fx-border-width: 1;
+                                 -fx-border-radius: 4;
+                                 -fx-effect: dropshadow(gaussian,rgba(59,42,26,0.12),12,0,0,3);">
+                        <VBox style="-fx-background-color: #3b2a1a; -fx-padding: 12 16;
+                                     -fx-background-radius: 4 4 0 0;">
+                            <Label text="🍰  DESSERT"
+                                   style="-fx-font-size: 10px; -fx-font-weight: bold;
+                                          -fx-text-fill: #c89b3c; -fx-letter-spacing: 0.15em;"/>
+                            <Label text="Sweet Selection"
+                                   style="-fx-font-family: Georgia; -fx-font-size: 15px;
+                                          -fx-text-fill: #f9f0e1;"/>
+                        </VBox>
+                        <VBox spacing="10" style="-fx-padding: 14;">
+                            <Label text="Choose one dessert:"
+                                   style="-fx-font-size: 10px; -fx-text-fill: #a07850; -fx-font-style: italic;"/>
+                            <VBox spacing="2">
+                                <RadioButton fx:id="rbCustard" text="Custard &amp; Jelly" onAction="#updateTotal"
+                                             style="-fx-font-size: 13px; -fx-text-fill: #3b2a1a;"/>
+                                <Label text="   M 20.00"
+                                       style="-fx-font-size: 11px; -fx-text-fill: #c89b3c; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <Separator style="-fx-background-color: #f0e8dc;"/>
+                            <VBox spacing="2">
+                                <RadioButton fx:id="rbChocolate" text="Chocolate Cake" onAction="#updateTotal"
+                                             style="-fx-font-size: 13px; -fx-text-fill: #3b2a1a;"/>
+                                <Label text="   M 25.00"
+                                       style="-fx-font-size: 11px; -fx-text-fill: #c89b3c; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <Separator style="-fx-background-color: #f0e8dc;"/>
+                            <VBox spacing="2">
+                                <RadioButton fx:id="rbCupcakes" text="Cupcakes" onAction="#updateTotal"
+                                             style="-fx-font-size: 13px; -fx-text-fill: #3b2a1a;"/>
+                                <Label text="   M 15.00"
+                                       style="-fx-font-size: 11px; -fx-text-fill: #c89b3c; -fx-font-weight: bold;"/>
+                            </VBox>
+                        </VBox>
+                    </VBox>
+
+                    <!-- DRINKS -->
+                    <VBox spacing="0" GridPane.columnIndex="2"
+                          style="-fx-background-color: white; -fx-background-radius: 4;
+                                 -fx-border-color: #e0d4c4; -fx-border-width: 1;
+                                 -fx-border-radius: 4;
+                                 -fx-effect: dropshadow(gaussian,rgba(59,42,26,0.12),12,0,0,3);">
+                        <VBox style="-fx-background-color: #3b2a1a; -fx-padding: 12 16;
+                                     -fx-background-radius: 4 4 0 0;">
+                            <Label text="🍷  DRINKS"
+                                   style="-fx-font-size: 10px; -fx-font-weight: bold;
+                                          -fx-text-fill: #c89b3c; -fx-letter-spacing: 0.15em;"/>
+                            <Label text="Beverages"
+                                   style="-fx-font-family: Georgia; -fx-font-size: 15px;
+                                          -fx-text-fill: #f9f0e1;"/>
+                        </VBox>
+                        <VBox spacing="10" style="-fx-padding: 14;">
+                            <Label text="Select a beverage:"
+                                   style="-fx-font-size: 10px; -fx-text-fill: #a07850; -fx-font-style: italic;"/>
+                            <ComboBox fx:id="cboDrink" onAction="#updateTotal" maxWidth="Infinity"
+                                      style="-fx-background-color: #f9f0e1;
+                                             -fx-border-color: #d4b896; -fx-border-width: 1.5;
+                                             -fx-background-radius: 2; -fx-border-radius: 2;">
+                                <items>
+                                    <FXCollections fx:factory="observableArrayList">
+                                        <String fx:value="— Choose Drink —"/>
+                                        <String fx:value="Wine (M 30.00)"/>
+                                        <String fx:value="Juice (M 15.00)"/>
+                                        <String fx:value="Soda (M 10.00)"/>
+                                    </FXCollections>
+                                </items>
+                            </ComboBox>
+                            <Separator style="-fx-background-color: #f0e8dc;"/>
+                            <VBox spacing="3">
+                                <Label text="Price guide:"
+                                       style="-fx-font-size: 10px; -fx-text-fill: #a07850;"/>
+                                <Label text="  Wine  — M 30.00"
+                                       style="-fx-font-size: 11px; -fx-text-fill: #6b4c2a;"/>
+                                <Label text="  Juice — M 15.00"
+                                       style="-fx-font-size: 11px; -fx-text-fill: #6b4c2a;"/>
+                                <Label text="  Soda  — M 10.00"
+                                       style="-fx-font-size: 11px; -fx-text-fill: #6b4c2a;"/>
+                            </VBox>
+                        </VBox>
+                    </VBox>
+
+                </GridPane>
+
+                <!-- ── ORDER SUMMARY ── -->
+                <VBox spacing="0"
+                      style="-fx-background-color: white; -fx-background-radius: 4;
+                             -fx-border-color: #e0d4c4; -fx-border-width: 1;
+                             -fx-border-radius: 4;
+                             -fx-effect: dropshadow(gaussian,rgba(59,42,26,0.12),12,0,0,3);">
+
+                    <HBox alignment="CENTER_LEFT"
+                          style="-fx-background-color: #2c1a0e; -fx-padding: 12 20;
+                                 -fx-background-radius: 4 4 0 0;">
+                        <Label text="📋  ORDER SUMMARY &amp; PAYMENT"
+                               style="-fx-font-size: 10px; -fx-font-weight: bold;
+                                      -fx-text-fill: #c89b3c; -fx-letter-spacing: 0.15em;"/>
+                    </HBox>
+
+                    <VBox spacing="14" style="-fx-padding: 18;">
+
+                        <GridPane hgap="16">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="33"/>
+                                <ColumnConstraints percentWidth="33"/>
+                                <ColumnConstraints percentWidth="34"/>
+                            </columnConstraints>
+
+                            <VBox spacing="5" GridPane.columnIndex="0">
+                                <Label text="TOTAL AMOUNT"
+                                       style="-fx-font-size: 9px; -fx-font-weight: bold;
+                                              -fx-text-fill: #6b4c2a; -fx-letter-spacing: 0.12em;"/>
+                                <TextField fx:id="tfTotal" editable="false" promptText="M 0.00"
+                                           style="-fx-background-color: #f9f0e1;
+                                                  -fx-border-color: #d4b896; -fx-border-width: 1.5;
+                                                  -fx-border-radius: 2; -fx-background-radius: 2;
+                                                  -fx-padding: 10 14; -fx-font-size: 14px;
+                                                  -fx-font-weight: bold; -fx-text-fill: #3b2a1a;"/>
+                            </VBox>
+
+                            <VBox spacing="5" GridPane.columnIndex="1">
+                                <Label text="AMOUNT TENDERED"
+                                       style="-fx-font-size: 9px; -fx-font-weight: bold;
+                                              -fx-text-fill: #6b4c2a; -fx-letter-spacing: 0.12em;"/>
+                                <TextField fx:id="tfTendered" promptText="Enter cash amount"
+                                           style="-fx-background-color: #f9f0e1;
+                                                  -fx-border-color: #c89b3c; -fx-border-width: 1.5;
+                                                  -fx-border-radius: 2; -fx-background-radius: 2;
+                                                  -fx-padding: 10 14; -fx-font-size: 14px;
+                                                  -fx-text-fill: #3b2a1a;"/>
+                            </VBox>
+
+                            <VBox spacing="5" GridPane.columnIndex="2">
+                                <Label text="CHANGE"
+                                       style="-fx-font-size: 9px; -fx-font-weight: bold;
+                                              -fx-text-fill: #6b4c2a; -fx-letter-spacing: 0.12em;"/>
+                                <TextField fx:id="tfChange" editable="false" promptText="M 0.00"
+                                           style="-fx-background-color: #f9f0e1;
+                                                  -fx-border-color: #d4b896; -fx-border-width: 1.5;
+                                                  -fx-border-radius: 2; -fx-background-radius: 2;
+                                                  -fx-padding: 10 14; -fx-font-size: 14px;
+                                                  -fx-font-weight: bold; -fx-text-fill: #2a5e2a;"/>
+                            </VBox>
+
+                        </GridPane>
+
+                        <Separator style="-fx-background-color: #e0d4c4;"/>
+
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Button text="✔  PURCHASE" onAction="#handlePurchase"
+                                    style="-fx-background-color: #2a5e2a; -fx-text-fill: white;
+                                           -fx-font-weight: bold; -fx-font-size: 11px;
+                                           -fx-padding: 11 22; -fx-background-radius: 2; -fx-cursor: hand;"/>
+                            <Button text="↺  RESET" onAction="#handleReset"
+                                    style="-fx-background-color: #1a3d6e; -fx-text-fill: white;
+                                           -fx-font-weight: bold; -fx-font-size: 11px;
+                                           -fx-padding: 11 22; -fx-background-radius: 2; -fx-cursor: hand;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="✕  EXIT" onAction="#handleExit"
+                                    style="-fx-background-color: #8b2020; -fx-text-fill: white;
+                                           -fx-font-weight: bold; -fx-font-size: 11px;
+                                           -fx-padding: 11 22; -fx-background-radius: 2; -fx-cursor: hand;"/>
+                        </HBox>
+
+                    </VBox>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- ═══════════════════════════════════════
+         FOOTER
+         ═══════════════════════════════════════ -->
+    <bottom>
+        <HBox alignment="CENTER"
+              style="-fx-background-color: #3b2a1a; -fx-padding: 8 24;">
+            <Label text="✦  Bubuske Restaurant &amp; Dining  ·  Fine dining since 1998  ✦"
+                   style="-fx-font-size: 9px; -fx-text-fill: #a07850; -fx-letter-spacing: 0.1em;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

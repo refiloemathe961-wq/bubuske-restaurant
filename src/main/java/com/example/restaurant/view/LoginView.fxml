@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane
+        xmlns="http://javafx.com/javafx/17"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.example.restaurant.controller.LoginController"
+        style="-fx-background-color: #1a0f07;">
+
+    <VBox alignment="CENTER"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <!-- ── CARD ── -->
+        <VBox alignment="CENTER" spacing="0" maxWidth="420"
+              style="-fx-background-color: #fdf6ec;
+                     -fx-border-color: #c89b3c;
+                     -fx-border-width: 2;
+                     -fx-border-radius: 3;
+                     -fx-background-radius: 3;
+                     -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.65),40,0,0,14);">
+
+            <!-- Header -->
+            <VBox alignment="CENTER" spacing="5"
+                  style="-fx-background-color: #3b2a1a;
+                         -fx-padding: 24 44 20 44;
+                         -fx-background-radius: 3 3 0 0;">
+                <Label text="✦  ✦  ✦"
+                       style="-fx-text-fill: #c89b3c; -fx-font-size: 11px;"/>
+                <Label text="BUBUSKE"
+                       style="-fx-font-family: Georgia;
+                              -fx-font-size: 32px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #e8c97a;"/>
+                <Label text="RESTAURANT  &amp;  DINING"
+                       style="-fx-font-size: 9px;
+                              -fx-text-fill: #c89b3c;
+                              -fx-letter-spacing: 0.3em;"/>
+                <Label text="✦  ✦  ✦"
+                       style="-fx-text-fill: #c89b3c; -fx-font-size: 11px;"/>
+            </VBox>
+
+            <!-- Form -->
+            <VBox spacing="14" style="-fx-padding: 30 44 36 44;">
+
+                <!-- Email -->
+                <VBox spacing="5">
+                    <Label text="E M A I L"
+                           style="-fx-font-size: 9px; -fx-font-weight: bold;
+                                  -fx-text-fill: #6b4c2a; -fx-letter-spacing: 0.15em;"/>
+                    <TextField fx:id="emailField"
+                               promptText="you@example.com"
+                               style="-fx-background-color: #f9f0e1;
+                                      -fx-border-color: #d4b896; -fx-border-width: 1.5;
+                                      -fx-border-radius: 3; -fx-background-radius: 3;
+                                      -fx-padding: 10 14; -fx-font-size: 13px;"/>
+                </VBox>
+
+                <!-- Password -->
+                <VBox spacing="5">
+                    <Label text="P A S S W O R D"
+                           style="-fx-font-size: 9px; -fx-font-weight: bold;
+                                  -fx-text-fill: #6b4c2a; -fx-letter-spacing: 0.15em;"/>
+                    <PasswordField fx:id="passwordField"
+                                   promptText="••••••••"
+                                   onAction="#handleLogin"
+                                   style="-fx-background-color: #f9f0e1;
+                                          -fx-border-color: #d4b896; -fx-border-width: 1.5;
+                                          -fx-border-radius: 3; -fx-background-radius: 3;
+                                          -fx-padding: 10 14; -fx-font-size: 13px;"/>
+                    <Label text="✔  Any valid email and any password is accepted"
+                           style="-fx-font-size: 9px; -fx-text-fill: #5a8a3a;"/>
+                </VBox>
+
+                <Separator style="-fx-background-color: #e0d4c4;"/>
+
+                <!-- Error label (hidden until needed) -->
+                <Label fx:id="errorLabel" text=""
+                       style="-fx-text-fill: #8b2020; -fx-font-size: 11px;"
+                       visible="false" managed="false"/>
+
+                <!-- Button -->
+                <Button text="E N T E R   T H E   R E S T A U R A N T"
+                        onAction="#handleLogin"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #3b2a1a;
+                               -fx-text-fill: #e8c97a;
+                               -fx-font-size: 11px; -fx-font-weight: bold;
+                               -fx-letter-spacing: 0.18em; -fx-padding: 13 20;
+                               -fx-background-radius: 3; -fx-cursor: hand;
+                               -fx-border-color: #c89b3c; -fx-border-width: 1;
+                               -fx-border-radius: 3;"/>
+
+                <Label text="🍽️  Fine dining since 1998  🍽️"
+                       maxWidth="Infinity" alignment="CENTER"
+                       style="-fx-font-size: 10px; -fx-text-fill: #a07850;"/>
+            </VBox>
+
+        </VBox>
+    </VBox>
+</AnchorPane>
